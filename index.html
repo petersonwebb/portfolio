@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfolio | pex</title>
-<meta name="description" content="Dynamic heads for Roblox by pex. Try one live: turn it, pick a reaction and see the model under the texture.">
-<meta name="claude:search" content="Dark and gold portfolio of an artist who makes dynamic heads for Roblox. A profile with banner, picture and status sits on top, followed by a 3D showcase. Visitors drag a line between plain model and finished texture, turn the head, try reactions and move the face controls.">
+<meta name="description" content="Dynamic heads for Roblox by pex. Watch one talk live and drag the line to see the model under the texture.">
+<meta name="claude:search" content="Dark and gold portfolio of an artist who makes dynamic heads for Roblox. A profile with banner, picture and status sits on top, followed by a 3D showcase. Visitors drag a line between plain model and finished texture while the head talks in a loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap">
@@ -39,37 +39,16 @@ h1{margin:0;font-weight:700;font-size:clamp(38px,5.4vw,54px);line-height:1}
 h2{margin:0 0 12px;font-weight:700;font-size:clamp(30px,4.2vw,44px);line-height:1.08}
 #work>.wrap>p{margin:0;max-width:60ch;color:var(--soft)}
 #work b{color:var(--ink);font-weight:500}
-#stage{position:relative;height:clamp(500px,84svh,780px);margin-top:clamp(24px,4vh,40px);overflow:hidden;background:linear-gradient(90deg,var(--clay) var(--x),var(--gold) var(--x));user-select:none;-webkit-user-select:none}
+#stage{position:relative;height:clamp(480px,80svh,740px);margin-top:clamp(24px,4vh,40px);overflow:hidden;background:linear-gradient(90deg,var(--clay) var(--x),var(--gold) var(--x));cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #shadow{position:absolute;left:50%;top:0;border-radius:50%;background:#000;opacity:.2}
-canvas#view{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-6px}
-canvas#view:active{cursor:grabbing}
-#line{position:absolute;top:0;bottom:0;left:0;width:56px;margin-left:-28px;cursor:ew-resize;touch-action:pan-y;outline:0}
+canvas#view{position:absolute;inset:0;width:100%;height:100%}
+#line{position:absolute;top:0;bottom:0;left:0;width:56px;margin-left:-28px;outline:0}
 #line::before{content:"";position:absolute;inset:0 auto 0 50%;width:4px;margin-left:-2px;background:#fff}
-#line svg{position:absolute;left:0;bottom:96px;width:56px;height:56px;transition:scale .15s}
-#line:hover svg,#line:active svg{scale:1.1}
+#line svg{position:absolute;left:0;bottom:28px;width:56px;height:56px;transition:scale .15s}
+#stage:hover svg,#stage:active svg{scale:1.1}
 #line:focus-visible svg{outline:3px solid #141210;border-radius:50%}
-#faces{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:8px;padding:0 16px;pointer-events:none}
-#faces button{padding:0 19px;min-height:48px;border-radius:24px;background:var(--bg);font-weight:500;pointer-events:auto}
-#faces button:hover{background:#37312a}
-#faces button[aria-pressed=true]{background:#fff;color:#1c1712}
 
-/* live face controls */
-#panel{background:var(--bg);border-radius:14px;padding:16px 18px 18px;font-size:15px}
-#panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-#panel h3{margin:0;font-size:17px;font-weight:700}
-#panel header button{background:none;color:var(--gold);padding:0 0 0 14px}
-#panel header button:hover{text-decoration:underline}
-#panel label{display:grid;grid-template-columns:1fr auto;padding-top:6px;color:var(--soft)}
-#panel output{color:var(--ink);font-variant-numeric:tabular-nums}
-#panel input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;background:none;cursor:pointer;--v:0%}
-#panel input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--v),var(--edge) var(--v))}
-#panel input::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--v),var(--edge) var(--v))}
-#panel input::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-6px;border-radius:50%;background:var(--ink)}
-#panel input::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:var(--ink)}
-@media(min-width:1180px){#panel{position:absolute;right:max(24px,calc(50% - 660px));top:50%;translate:0 -58%;width:262px}}
-@media(max-width:1179px){#panel{width:min(100% - 32px,960px);margin:0 auto clamp(48px,9vh,90px);background:var(--card)}#heads{padding-bottom:22px!important}#rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:28px}}
-
-#heads[hidden]{display:none}#heads[hidden]+#panel{margin-top:22px}#heads:not([hidden]){display:grid}#heads{grid-template-columns:repeat(6,minmax(0,112px));justify-content:center;gap:12px;padding:22px 0 clamp(56px,10vh,110px)}
+#heads{display:grid;grid-template-columns:repeat(6,minmax(0,112px));justify-content:center;gap:12px;padding:22px 0 clamp(56px,10vh,110px)}
 #heads button{aspect-ratio:1;padding:6px;border-radius:14px;background:var(--card);border:3px solid transparent}
 #heads button:hover{background:#2b2723}
 #heads button[aria-pressed=true]{border-color:var(--gold)}
@@ -80,9 +59,6 @@ footer b{color:var(--gold);font-weight:500}
 #error{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center}
 @media(max-width:600px){
   .who{grid-template-columns:1fr;gap:18px}.face p{font-size:15px;margin-left:8px;padding:9px 13px}
-  #faces{gap:5px;padding:0 8px;bottom:16px}#faces button{padding:0 2.7vw;min-height:44px;font-size:15px}
-  #line svg{bottom:76px}
-  #rows{grid-template-columns:1fr!important}
   #heads{grid-template-columns:repeat(3,1fr);gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -101,19 +77,17 @@ footer b{color:var(--gold);font-weight:500}
 
 <section id="work">
   <div class="wrap">
-    <h2>Try it yourself</h2>
-    <p>This is the real head, <b>animated live in your browser</b>. Every reaction plays its own FACS poses, so <b>the movement you see here is the movement you get in Roblox Studio</b>.</p>
+    <h2>See it in motion</h2>
+    <p>This is the real head, <b>animated live in your browser</b> with its own FACS poses, so <b>the movement you see here is the movement you get in Roblox Studio</b>. Drag the line to see the model under the texture.</p>
   </div>
   <div id="stage">
     <div id="shadow"></div>
-    <canvas id="view" tabindex="0" role="img" aria-label="3D head. Drag or use the arrow keys to turn it."></canvas>
+    <canvas id="view" role="img" aria-label="3D dynamic head facing the viewer and talking"></canvas>
     <div id="line" role="slider" tabindex="0" aria-label="Plain model to finished texture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
       <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#fff"/><path d="M22 19l-9 9 9 9M34 19l9 9-9 9" fill="none" stroke="#141210" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <div id="faces" role="group" aria-label="Reactions"></div>
     <p id="error" hidden>This showcase needs WebGL. Please open it in an up-to-date browser.</p>
   </div>
-  <div id="panel"><header><h3>FaceControls, live</h3><button id="reset">Reset</button></header><div id="rows"></div></div>
   <div id="heads" class="wrap" role="group" aria-label="Choose a head"></div>
 </section>
 </main>
@@ -125,41 +99,36 @@ const HEADS=[{"scale": 0.8021001338958786, "pos": "r8fqCotTS8dlClpTS8duBFpTTMigB
 </script>
 <script>
 {
-const $=i=>document.getElementById(i), stage=$('stage'), cv=$('view'), line=$('line'), panel=$('panel');
+const $=i=>document.getElementById(i), stage=$('stage'), cv=$('view'), line=$('line');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), ease=t=>1-Math.pow(1-t,3);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 $('copy').onclick=async e=>{const b=e.currentTarget;let ok=true;
   try{await navigator.clipboard.writeText('eupexo')}catch{ok=false}
   b.textContent=ok?'Copied: eupexo':'Discord: eupexo';setTimeout(()=>b.textContent='Copy Discord username',2600)};
 
-/* On wide screens the controls float over the stage, otherwise they come after the picker. */
-const wide=matchMedia('(min-width:1180px)'),place=()=>wide.matches?stage.append(panel):$('heads').after(panel);
-wide.addEventListener('change',place);place();
-
-/* Reactions are mixes of the head's own FACS poses. */
+/* A short line of dialogue that loops: mouth shapes mixed from the head's own FACS poses. */
 const both=(n,v)=>({['Left'+n]:v,['Right'+n]:v});
-const FACES={
-  Happy:{...both('EyeClosed',1),...both('LipCornerPuller',1),...both('CheekRaiser',.6),...both('InnerBrowRaiser',.4),...both('OuterBrowRaiser',.4),JawDrop:.7},
-  Wink:{RightEyeClosed:1,RightCheekRaiser:.5,LeftOuterBrowRaiser:.7,LeftInnerBrowRaiser:.5,...both('LipCornerPuller',1),JawDrop:.4},
-  Surprised:{...both('EyeUpperLidRaiser',1),...both('InnerBrowRaiser',1),...both('OuterBrowRaiser',1),JawDrop:1},
-  Sad:{...both('InnerBrowRaiser',1),...both('LipCornerDown',1),...both('EyeClosed',.28),EyesLookDown:.7,LipsTogether:.5},
-  Angry:{...both('BrowLowerer',1),Corrugator:1,...both('EyeClosed',.22),...both('LipCornerDown',1)}
+const MOUTH={
+  a:{JawDrop:1,...both('LowerLipDepressor',.7),...both('LipCornerPuller',.2)},
+  e:{JawDrop:.65,...both('LipStretcher',.7),...both('UpperLipRaiser',.35)},
+  o:{JawDrop:.85,Pucker:.75},
+  m:{LipsTogether:.6,JawDrop:.06}
 };
-const CONTROLS=['LeftEyeClosed','RightEyeClosed','LeftInnerBrowRaiser','RightInnerBrowRaiser','JawDrop','Pucker'];
-/* a reaction is offered only on heads that have the pose it depends on */
-const NEEDS={Angry:'LeftBrowLowerer'};
-let face=null,hand={},front=()=>{};
-$('faces').innerHTML=Object.keys(FACES).map(n=>`<button id="face-${n.toLowerCase()}" aria-pressed="false">${n}</button>`).join('');
-const pick=n=>{face=n;hand={};for(const c of $('faces').children)c.setAttribute('aria-pressed',c.textContent===n);if(n)front(false)};
-$('faces').onclick=e=>{const b=e.target.closest('button');if(b)pick(face===b.textContent?null:b.textContent)};
-$('reset').onclick=()=>pick(null);
-$('rows').innerHTML=CONTROLS.map(n=>`<label for="c-${n}"><span>${n}</span><output>0.00</output><input id="c-${n}" type="range" min="0" max="1" step=".01" value="0"></label>`).join('');
-const rows=CONTROLS.map(n=>({n,i:$('c-'+n),o:$('c-'+n).previousElementSibling}));
-for(const r of rows)r.i.oninput=()=>{hand[r.n]=+r.i.value;front(false)};
+const LOOP=7.4,SPEECH=[[.3,'aemoeaoe'],[2.6,'oaemea'],[4.7,'eaomaeoa']],BEAT=.2;
+const BROWS=[[.4,.7,.7],[1.3,.5,.4],[2.7,.8,.9],[4.8,.6,.5],[5.7,.7,.8]],BLINKS=[2.1,4.25,6.75];
+const bump=(t,a,d)=>t>a&&t<a+d?Math.sin(Math.PI*(t-a)/d)**2:0;
+function talk(t){
+  t%=LOOP;const w={},add=(p,k)=>{if(k)for(const n in p)w[n]=Math.min(1,(w[n]||0)+p[n]*k)};
+  for(const[s,line]of SPEECH)[...line].forEach((c,i)=>add(MOUTH[c],bump(t,s+i*BEAT-BEAT*.4,BEAT*1.8)*(i%3===2?.75:1)));
+  for(const[s,d,k]of BROWS)add({...both('InnerBrowRaiser',1),...both('OuterBrowRaiser',.8)},bump(t,s,d)*k);
+  for(const s of BLINKS)add(both('EyeClosed',1),bump(t,s,.24));
+  add({...both('LipCornerPuller',.55),...both('CheekRaiser',.3)},bump(t,3.7,1.1)+bump(t,6.2,1.4));
+  return w;
+}
 
 const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
-if(!gl){$('error').hidden=false;line.hidden=$('faces').hidden=panel.hidden=true}else start();
+if(!gl){$('error').hidden=false;line.hidden=true}else start();
 
 function start(){
 const VS=`#version 300 es
@@ -227,17 +196,15 @@ function still(h,c){const S=896,f=gl.createFramebuffer(),t=gl.createTexture(),r=
   gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,r);
   gl.viewport(0,0,S,S);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.bindTexture(gl.TEXTURE_2D,h.tx);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
-  pose(h);draw(main,h,turn(-.12,.04),1,3.1,0,u=>{gl.uniform1i(u.tex,0);gl.uniform1i(u.dep,1);gl.uniform1f(u.split,0)});
+  pose(h);draw(main,h,turn(0,0),1,3.1,0,u=>{gl.uniform1i(u.tex,0);gl.uniform1i(u.dep,1);gl.uniform1f(u.split,0)});
   const p=new Uint8ClampedArray(S*S*4);gl.readPixels(0,0,S,S,gl.RGBA,gl.UNSIGNED_BYTE,p);
   const im=new ImageData(S,S);for(let y=0;y<S;y++)im.data.set(p.subarray((S-1-y)*S*4,(S-y)*S*4),y*S*4);
   const big=document.createElement('canvas');big.width=big.height=S;big.getContext('2d').putImageData(im,0,0);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(big,0,0,c.width,c.height);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteTexture(t);gl.deleteRenderbuffer(r)}
 
-let cur=0,H=heads[0],pop=1;
-const offer=()=>{for(const c of $('faces').children)c.hidden=c.textContent in NEEDS&&!H.poses[NEEDS[c.textContent]];pick(face in NEEDS&&!H.poses[NEEDS[face]]?null:face)};
-offer();
+let cur=0,H=heads[0];
 $('heads').innerHTML=heads.map((_,i)=>`<button id="head-${i+1}" aria-label="Head ${i+1} of ${heads.length}" aria-pressed="${!i}"><canvas width="224" height="224"></canvas></button>`).join('');
 $('heads').hidden=heads.length<2;
-$('heads').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=[...$('heads').children].indexOf(b);H=heads[cur];pop=calm?1:0;offer();
+$('heads').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=[...$('heads').children].indexOf(b);H=heads[cur];
   for(const c of $('heads').children)c.setAttribute('aria-pressed',c===b);
   const r=stage.getBoundingClientRect();if(r.top<-r.height*.35)stage.scrollIntoView({block:'start'})};
 heads.forEach((h,i)=>{const im=new Image();im.onload=()=>{
@@ -247,28 +214,14 @@ heads.forEach((h,i)=>{const im=new Image();im.onload=()=>{
   h.ready=true;still(h,$('heads').children[i].firstChild)};im.src=HEADS[i].tex});
 
 /* dividing line: grey on its left, texture on its right */
-const EDGE=28;let W=1,Ht=1,dpr=1,now=0,f=1,held=false,split=0,grab=0;
+const EDGE=28;let W=1,Ht=1,dpr=1,f=1,held=false,split=0,grab=0;
 function setLine(v){f=clamp(v,0,1);const x=EDGE+f*(W-2*EDGE);split=f<=0?0:f>=1?W:x;
   line.style.transform=`translateX(${x}px)`;stage.style.setProperty('--x',split+'px');
   const pc=Math.round(f*100);line.setAttribute('aria-valuenow',pc);line.setAttribute('aria-valuetext',pc===0?'Full texture':pc===100?'Plain grey model':pc+'% plain model')}
-line.onpointerdown=e=>{held=true;grab=e.clientX-(EDGE+f*(W-2*EDGE));line.setPointerCapture(e.pointerId)};
-line.onpointermove=e=>{if(line.hasPointerCapture(e.pointerId))setLine((e.clientX-grab-EDGE)/(W-2*EDGE))};
+/* the whole stage drags the line, so the visitor does not have to aim at the handle */
+stage.onpointerdown=e=>{if(e.button)return;held=true;grab=e.clientX-(EDGE+f*(W-2*EDGE));stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))setLine((e.clientX-grab-EDGE)/(W-2*EDGE))};
 line.onkeydown=e=>{const s={ArrowLeft:-.04,ArrowDown:-.04,ArrowRight:.04,ArrowUp:.04,Home:-1,End:1}[e.key];if(s){held=true;setLine(f+s);e.preventDefault()}};
-
-/* turning the head; the face comes back to the front after a pause, on double click, or when a reaction is picked */
-let yaw=-.22,pitch=.06,vy=0,vp=0,zoom=1,touched=false,pinch=0,home=0,rest=0,unzoom=false,seen=-1e9;const ptr=new Map(),look=[0,0];
-front=z=>{yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));vy=vp=0;home=1;unzoom=z};
-cv.ondblclick=()=>front(true);
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);touched=true;vy=vp=0;pinch=0};
-cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;
-  if(ptr.size===1){vy=(e.clientX-o[0])*.0075;vp=(e.clientY-o[1])*.006;yaw+=vy;pitch=clamp(pitch+vp,-.6,.6)}
-  o[0]=e.clientX;o[1]=e.clientY;
-  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom=clamp(zoom*d/pinch,.8,2.2);pinch=d}};
-cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pinch=0};
-/* plain scrolling belongs to the page; ctrl + wheel or a trackpad pinch zooms the head */
-cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.004),.8,2.2)},{passive:false});
-cv.onkeydown=e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(k){touched=true;home=0;rest=now;yaw+=k[0];pitch=clamp(pitch+k[1],-.6,.6);e.preventDefault()}};
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();look[0]=clamp((e.clientX-r.left)/r.width*2-1,-1,1);look[1]=clamp((e.clientY-r.top)/r.height*2-1,-1,1);seen=now});
 
 function size(){const r=stage.getBoundingClientRect();W=Math.max(1,r.width);Ht=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,2);
   cv.width=Math.round(W*dpr);cv.height=Math.round(Ht*dpr);
@@ -278,36 +231,24 @@ function size(){const r=stage.getBoundingClientRect();W=Math.max(1,r.width);Ht=M
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,dt,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
   setLine(f)}
 
-let blink=1.8,last=0,intro=0,gx=0,gy=0,shown=false;
+let last=0,intro=0,shown=false;
 const io=new IntersectionObserver(e=>shown=e[0].isIntersecting,{threshold:.02});io.observe(stage);
+/* the head itself never moves: it faces the visitor and only the face is animated */
+const FRONT=turn(0,0);
 function tick(ms){
-  requestAnimationFrame(tick);const t=ms/1000,step=Math.min(.05,t-last||0);last=now=t;if(!H.ready||!shown)return;
+  requestAnimationFrame(tick);const t=ms/1000,step=Math.min(.05,t-last||0);last=t;if(!H.ready||!shown)return;
   if(!held&&stage.getBoundingClientRect().top<innerHeight*.6){intro=calm?1:Math.min(1,intro+step/1.7);setLine(1-.5*(intro<.5?4*intro**3:1-Math.pow(2-2*intro,3)/2));if(intro>=1)held=true}
-  if(!ptr.size){yaw+=vy;pitch=clamp(pitch+vp,-.6,.6);const k=Math.exp(-step*5);vy*=k;vp*=k}
-  if(ptr.size){home=0;rest=t}else if(touched&&!home&&t-rest>4&&Math.abs(Math.sin(yaw/2))+Math.abs(pitch)>.01)front(false);
-  if(home){const k=calm?0:Math.exp(-step*4.5);yaw*=k;pitch*=k;if(unzoom)zoom=1+(zoom-1)*k;if(Math.abs(yaw)+Math.abs(pitch)+(unzoom?Math.abs(zoom-1):0)<.004)home=0}
-  /* target weight of every pose: reaction, blink, eyes on the cursor, then whatever the visitor sets by hand */
-  const w={...(FACES[face]||{})};
-  if(!calm&&t>blink){const k=(t-blink)/.2;if(k>1)blink=t+2+Math.random()*3.2;else{const c=Math.sin(Math.PI*k);for(const n of['LeftEyeClosed','RightEyeClosed'])w[n]=Math.max(w[n]||0,c)}}
-  const follow=t-seen<4,lx=follow?look[0]:calm?0:Math.sin(t*.7)*Math.sin(t*.31)*.8,ly=follow?look[1]:0,g=1-Math.exp(-step*9);
-  gx+=(lx-gx)*g;gy+=(ly-gy)*g;const add=(n,v)=>{if(v>0)w[n]=Math.min(1,(w[n]||0)+v)};
-  /* EyesLookLeft is the head's own left, the viewer's right */
-  add('EyesLookLeft',gx);add('EyesLookRight',-gx);add('EyesLookUp',-gy);add('EyesLookDown',gy);
-  Object.assign(w,hand);
-  for(const n in H.poses){let v=H.w[n]||0;v+=((w[n]||0)-v)*(calm?1:1-Math.exp(-step*(n.includes('EyeClosed')||n in hand?26:12)));H.w[n]=v}
-  for(const r of rows){const v=H.w[r.n]||0;if(!(r.n in hand))r.i.value=v;r.i.style.setProperty('--v',v*100+'%');const s=v.toFixed(2);if(r.o.textContent!==s)r.o.textContent=s}
-  pose(H);
+  H.w=talk(t);pose(H);
 
-  const sway=calm||touched?0:Math.sin(t*.8)*.16,bob=calm?0:Math.sin(t*1.6)*.012;pop=Math.min(1,pop+step*2.6);
-  const low=W<600?146:112,top=W<600?24:36,room=Ht-low-top,want=Math.min(room*.92,W*.86)*zoom*(.86+.14*ease(pop));
-  const dist=FOC*Ht/2*1.234/want+.6,mid=top+room/2,oy=1-2*mid/Ht+bob,R=turn(yaw+sway,pitch),as=W/Ht;
+  const low=W<600?92:84,top=W<600?24:36,room=Ht-low-top,want=Math.min(room*.92,W*.86);
+  const dist=FOC*Ht/2*1.234/want+.6,mid=top+room/2,oy=1-2*mid/Ht,R=FRONT,as=W/Ht;
   gl.viewport(0,0,cv.width,cv.height);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);draw(pre,H,R,as,dist,oy);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,dt);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,H.tx);
   draw(main,H,R,as,dist,oy,u=>{gl.uniform1i(u.tex,0);gl.uniform1i(u.dep,1);gl.uniform1f(u.split,split*dpr);gl.uniform1f(u.px,dpr);gl.uniform1f(u.wpp,2*dist/(FOC*cv.height))});
-  const s=$('shadow').style,sw=want*.62*(1-bob*3);s.width=sw+'px';s.height=want*.07+'px';s.transform=`translate(-50%,${mid+want*.53}px)`;
+  const s=$('shadow').style;s.width=want*.62+'px';s.height=want*.07+'px';s.transform=`translate(-50%,${mid+want*.53}px)`;
 }
 size();const ro=new ResizeObserver(size);ro.observe(stage);
 requestAnimationFrame(tick);
